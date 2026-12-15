@@ -1,0 +1,62 @@
+{
+  "python": "3.14.6",
+  "numpy": "2.4.6",
+  "pillow": "12.3.0",
+  "image_max_abs_error": 3.5762786865234375e-07,
+  "text_max_abs_error": 2.6263296604156494e-07,
+  "image_shape": [
+    10,
+    512
+  ],
+  "text_shape": [
+    10,
+    512
+  ],
+  "loss": 1.2921942248535493e-05,
+  "text_to_image": [
+    {
+      "row": 8,
+      "score": 0.7132793664932251,
+      "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+    },
+    {
+      "row": 5,
+      "score": 0.5523208379745483,
+      "headline": "Using the Airbnb Model to Protect the Environment"
+    },
+    {
+      "row": 7,
+      "score": 0.5418615937232971,
+      "headline": "Weekend Auto Calendar: Pebble, Pebble Everywhere"
+    }
+  ],
+  "image_to_text": [
+    {
+      "row": 8,
+      "score": 0.811886191368103,
+      "headline": "In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+    },
+    {
+      "row": 2,
+      "score": 0.5866823196411133,
+      "headline": "Celebrating America, Scoop by Frosty Scoop"
+    },
+    {
+      "row": 10,
+      "score": 0.5820440649986267,
+      "headline": "Preserving the Past for Museum Visitors of the Future"
+    }
+  ],
+  "scores_by_row": [
+    0.4982653856277466,
+    0.5358325242996216,
+    0.5264472365379333,
+    0.5214373469352722,
+    0.5523208379745483,
+    0.4392961859703064,
+    0.5418615937232971,
+    0.7132793664932251,
+    0.4909459948539734,
+    0.5398274660110474
+  ]
+}

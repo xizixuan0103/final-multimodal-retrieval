@@ -1,0 +1,3 @@
+C:\Users\ROG\Documents\Codex\2026-12-14\fe\outputs\project4-multimodal-finish\demo_data\images\n24_017ea726-ccc3-5ace-840d-11dac408bbea.jpg
+caption: A panda relaxing at the Chengdu Research Base of Giant Panda Breeding.
+headline: In Chengdu, Finding Peace in Parks and Heat in Cuisine

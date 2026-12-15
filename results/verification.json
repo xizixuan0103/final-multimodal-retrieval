@@ -1,0 +1,15 @@
+{
+  "identical_pairs_1": {
+    "actual": 0.0,
+    "expected": 0.0
+  },
+  "identical_pairs_3": {
+    "actual": 1.0986122886681098,
+    "expected": 1.0986122886681098
+  },
+  "swap_directions": true,
+  "paired_permutation": true,
+  "large_logit_stability": true,
+  "stable_tie_ranking": true,
+  "provided_files_unchanged": true
+}

@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:11.5pt/1.68 'SimSun',serif;color:#192f40}
+section{width:210mm;height:296mm;padding:22mm 24mm;position:relative;break-after:page}section:last-child{break-after:auto}
+h2{font:700 20pt 'Microsoft YaHei';margin:0 0 5mm;padding-bottom:3mm;border-bottom:1px solid #afc2cc}
+h3{font:700 13.5pt 'Microsoft YaHei';margin:5mm 0 2mm}
+p{margin:2mm 0}small{font-size:9.6pt;display:block;margin:4mm 0;color:#405361}
+section>small:last-child{position:absolute;bottom:10mm;left:24mm;right:24mm;border-top:1px solid #d3d8de;padding-top:2mm}
+figure{margin:3mm auto;text-align:center}img{width:100%;display:block;border:1px solid #c4d0d5}figcaption{font-size:10pt;margin-top:2mm}
+.flex{display:flex;align-items:center;justify-content:space-between}.flex img{width:49%}
+.flow{padding:6mm 1mm 3mm}.flow b{border:1px solid #506881;padding:2mm 4mm}.flow span{color:#a72b24}
+.cover{text-align:center;color:#111;padding-top:46mm;font:15pt/2 SimSun}.cover h1{font-size:29pt;margin:0 0 12mm}
+.cover div{display:flex;margin:0 auto 3mm;width:123mm;text-align:left}.cover b{width:32mm}.cover u{text-decoration:none;border-bottom:1px solid #333;text-align:center;flex:1;min-height:10mm}
+.cover footer{margin-top:20mm;font-size:16pt}
+</style><style>table{border-collapse:collapse;width:100%;font-size:10.5pt;margin:5mm 0}td,th{padding:2mm;border-bottom:1px solid #bdcbd4;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef2f4;padding:4mm;font:9.5pt/1.7 Consolas,SimSun}code{font-size:10pt}figure{font-size:10pt}.boxes{display:flex;justify-content:space-between;gap:2mm}.boxes div{border:1px solid #b8c8d4;padding:4mm 2mm;flex:1}a{color:#173b60}section{font-size:11pt}.foot{position:absolute;bottom:10mm;font-size:9pt}</style><section class="cover"><h1>深 圳 大 学 实 验 报 告</h1><div><b>课程名称</b><u>Python程序设计</u></div><div><b>项目名称</b><u>基于 NumPy 的多模态图文检索</u></div><div><b>学　　院</b><u>人工智能学院</u></div><div><b>专　　业</b><u>人工智能</u></div><div><b>指导教师</b><u>樊超</u></div><div><b>报告人</b><u>席梓轩</u></div><div><b>学　　号</b><u>2025681060</u></div><div><b>实验时间</b><u>2026年12月15日</u></div><div><b>提交时间</b><u>2026年12月15日</u></div><p>Project 4　 Multimodal Retrieval</p><footer>教务处制</footer></section><section><h2>1　实验目标与模型实现</h2>
+<p>使用基础 Python、NumPy 和 Pillow 实现 OpenCLIP ViT-B/32 的图文编码与检索。加载课程提供的固定权重，分别将图片和英文文本转换为 512 维单位向量，再用点积衡量匹配程度。实验使用本地十条图文记录。</p>
+<h3>两条编码路径与共同表示空间</h3>
+<figure><div class="boxes"><div>图片<br>[B,3,224,224]<br>↓<br>49 个 Patch + CLS<br>↓<br>12 层图像 Transformer<br>↓<br>CLS 投影与单位化</div><div>英文文本<br>[B,77]<br>↓<br>词嵌入 + 位置编码<br>↓<br>12 层因果 Transformer<br>↓<br>EOT 投影与单位化</div><div>共享特征空间<br>[B,512]<br>↓<br>S = I × Tᵀ<br>↓<br>降序排序<br>↓<br>返回保存的图片或文字</div></div><figcaption>图 1　图像与文本编码、比较和检索流程</figcaption></figure>
+<h3>复用图像编码，完成文本编码</h3>
+<p>TODO-01 至 TODO-06 复用已完成并通过检查的 Project 1 图像编码器，接口与 P4 权重兼容。文本塔使用 8 个注意力头，宽度 512。依次运行 12 个 TransformerBlock，设置 causal=True。归一化后找到每个样本的第一个 EOT（49407），取对应输出向量，经 [512,512] 投影矩阵映射并单位化。</p>
+<h3>相似度与对比目标</h3>
+<p>图像矩阵 [N,512] 乘文本转置 [512,M] 得到 [N,M] 余弦分数。对同批 B 个配对样本，用 exp(logit_scale) 缩放分数。每行减去最大值后计算 log(sum(exp(shifted))) − shifted[i,i]，对所有行取平均，再平均图搜文和文搜图两个方向。</p>
+<p style="color:#a72b24">本人复用 P1 图像编码实现，完成 TODO-07 至 TODO-09 的 11 处步骤，验证双向检索并整理数值结果。开发与报告编写使用 AI 辅助。</p>
+<p style="font-size:9pt">提交版本 v1.0.0<br>GitHub　<a href="https://github.com/xizixuan0103/project4-multimodal-retrieval">https://github.com/xizixuan0103/project4-multimodal-retrieval</a></p><small class="foot">Project 4　席梓轩　2025681060　　　　　　　　　　　　　　　　　　　1</small></section><section><h2>2　运行环境与数值验证</h2><p>运行环境为 Python 3.14.6、NumPy 2.4.6 和 Pillow 12.3.0，CPU 执行，BLAS 线程数设为 4。使用课程完整 openclip.npz 权重，图像与文本预处理保持给定实现。</p><h3>独立参考比较</h3><p>运行 python -B test.py --check。token 与参考数组逐项一致，图像与文本向量通过 rtol=5e-4、atol=5e-5 的检查。所有候选特征均由完成后的编码器现场计算。</p><table><tr><td>检查项目</td><td>实测结果</td></tr><tr><td>图像输出形状</td><td>[10, 512]</td></tr><tr><td>文本输出形状</td><td>[10, 512]</td></tr><tr><td>图像最大绝对误差</td><td>3.576279e-07</td></tr><tr><td>文本最大绝对误差</td><td>2.626330e-07</td></tr><tr><td>对称 CLIP loss</td><td>1.292194224854e-05</td></tr><tr><td>精选检索案例</td><td>10/10 通过</td></tr></table><h3>损失与排序的独立检查</h3>
+<p>课程损失检查要求有限且非负，因此另用可解析输入验证计算公式。B=1 时损失为 0。三组完全相同的单位向量给出均匀匹配分布，损失等于 log(3)=1.0986122886681098。交换两个方向、同时置换图文对时结果一致。将温度缩放扩大到约 10000，损失仍保持有限。</p>
+<p>相同分数的候选保留原始行序。课程预处理、test.py、模型和 reference.npz 的 SHA-256 与原发放包逐一核对一致。当前结果保存在 results/check.txt、metrics.json 和 verification.json。</p>
+<h3>复现命令</h3><pre>python -m pip install -r requirements.txt
+python -B test.py --check
+python -B test.py --text "a panda"
+python -B test.py --interactive</pre>
+<small class="foot">Project 4　席梓轩　2025681060　　　　　　　　　　　　　　　　　　　2</small></section><section><h2>3　双向检索结果与讨论</h2><h3>输入 a panda，检索图片</h3><p>文本查询单独编码后与十张图片逐一比较，按分数排序得到以下前三名。默认命令行输出第一名图片的本地路径。</p><table><tr><td>排名</td><td>候选行 / 图片</td><td>余弦相似度</td></tr><tr><td>1</td><td>08 / 熊猫</td><td>0.713279</td></tr><tr><td>2</td><td>05 / 鸟群</td><td>0.552321</td></tr><tr><td>3</td><td>07 / 老爷车</td><td>0.541862</td></tr></table><h3>输入第 08 张熊猫图，检索文字</h3><p>将输入图片编码，与各候选的完整 caption + headline 比较。第一名返回原有描述 “A panda relaxing at the Chengdu Research Base of Giant Panda Breeding.”。</p><table><tr><td>排名</td><td>候选行 / 文字主题</td><td>余弦相似度</td></tr><tr><td>1</td><td>08 / 熊猫</td><td>0.811886</td></tr><tr><td>2</td><td>02 / 冰淇淋</td><td>0.586682</td></tr><tr><td>3</td><td>10 / 修复师</td><td>0.582044</td></tr></table><h3>结果解释与调试要点</h3>
+<p>文搜图的查询只有 a panda 两个词，图搜文比较的是整段存储文字，因此两次最高分不同。两个 512 维向量均已单位化，点积对应余弦相似度。相似度用于排序，不能直接解释为预测成功概率。</p>
+<p>关键核对点包括线性层转置方向、文本因果开关、首个 EOT 的位置和温度缩放。10/10 表明精选十案例通过，完整数据集准确率还需要另建评估。当前学生包只附十张图片，20,000 条 CSV 元数据与全量图库的规模不同。</p>
+<p>后续综合项目可以在此基础上预计算图库特征，接入网页查询和 Matplotlib 分数图。当前版本完成本地模型推理、目标函数计算与课程检索检查。</p>
+<small>来源为课程 P4 学生包及《04-Final-Multimodal-Retrieval》课件。模型、演示数据及参考数组由课程提供，记录来源保存在 demo_data/cases.json。报告版式参考深圳大学实验报告模板。</small>
+<small class="foot">Project 4　席梓轩　2025681060　　　　　　　　　　　　　　　　　　　3</small></section><section style="color:black;padding:30mm 20mm"><div style="height:227mm;border:1.2px solid;padding:13mm 7mm">
+<b>指导教师批阅意见：</b><p style="margin-top:73mm"><b>成绩评定：</b></p><div style="text-align:right;margin:36mm 12mm 25mm">指导教师签字：　　　　　　　　　<br><br>年　　　月　　　日</div><b>备注：</b></div>
+<div style="font-size:10pt;margin:3mm 0">注：1、报告内的项目或内容设置，可根据实际情况加以调整和补充。<br>　　2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。</div></section>
