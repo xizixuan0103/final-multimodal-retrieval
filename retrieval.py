@@ -17,6 +17,7 @@ MAX_UPLOAD = 15 * 1024 * 1024
 
 
 def normalized_image(payload):
+    """校验上传文件，校正方向并生成无 EXIF 的 RGB JPEG。"""
     if not payload or len(payload) > MAX_UPLOAD:
         raise ValueError("请选择 15 MB 以内的 JPG、PNG 或 WebP 照片。")
     try:
@@ -46,6 +47,7 @@ class RetrievalService:
         self.model_hash = None
 
     def initialize(self):
+        """校验权重、图库和照片摘要，按记录顺序加载或重建两组特征。"""
         try:
             with self.lock:
                 self.model_hash = sha256(ROOT / "openclip.npz")
@@ -104,6 +106,7 @@ class RetrievalService:
         return None
 
     def search(self, direction, query, top_k, group):
+        """只编码查询。文搜图取 [N,1] 的列，图搜文取 [1,N] 的行。"""
         start = time.perf_counter()
         with self.lock:
             indices = [i for i, r in enumerate(self.records) if group == "all" or r["group"] == group]
@@ -122,6 +125,7 @@ class RetrievalService:
             finally:
                 if temporary:
                     temporary.unlink(missing_ok=True)
+            # 排名是筛选后的局部索引。映射回原始行，确保结果与柱状图对应。
             ranked = self.model.rank(scores)[:top_k]
             results = []
             for local_index in ranked:
@@ -141,6 +145,7 @@ class RetrievalService:
             }
 
     def add(self, title, text, payload):
+        """仅为新图文对计算向量，成功写盘后再替换内存中的记录。"""
         with self.lock:
             identifier = "custom-" + uuid4().hex
             path = self.store.directory / "images" / (identifier + ".jpg")

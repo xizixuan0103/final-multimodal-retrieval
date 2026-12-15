@@ -1,3 +1,4 @@
+"""图文检索的本地网页和 API。耗时的模型初始化在后台执行。"""
 import os
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "4")
 os.environ.setdefault("OMP_NUM_THREADS", "4")
@@ -25,6 +26,7 @@ async def lifespan(app):
             await asyncio.to_thread(service.initialize)
         except Exception:
             logging.exception("Model initialization failed")
+    # 让首页先显示，前端轮询状态，模型加载完成后再启用查询。
     task = asyncio.create_task(load())
     yield
     await task

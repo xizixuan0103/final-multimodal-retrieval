@@ -98,6 +98,7 @@ function previewGallery() {
 }
 get('scope').onchange = previewGallery;
 
+// 结果按相似度排序，图表保留原始行号，便于跨查询比较。
 function showResults(data, queryLabel) {
   get('resultTitle').textContent = data.direction === 'text' ? '图片结果' : '文字匹配结果';
   get('summary').textContent = data.count + ' 个候选 · ' + data.elapsed.toFixed(2) + ' 秒';

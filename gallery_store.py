@@ -27,6 +27,7 @@ class GalleryStore:
         self.seed_file = ROOT / "gallery" / "seed.json"
 
     def snapshot(self):
+        """只读一次版本指针，确保后续读取的特征与记录属于同一批。"""
         if not self.pointer.exists():
             return None
         name = json.loads(self.pointer.read_text(encoding="utf8"))["generation"]
@@ -43,6 +44,7 @@ class GalleryStore:
             return arrays["images"], arrays["texts"]
 
     def commit(self, records, images, texts, model_hash):
+        """一个行号对应一条记录和两个向量。两份文件均就绪后再切换版本。"""
         generation = uuid4().hex
         document = {
             "records": records, "model_sha256": model_hash,

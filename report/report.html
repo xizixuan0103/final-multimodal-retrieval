@@ -1,44 +1,56 @@
-<!doctype html><meta charset="utf-8"><style>
-@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:11.5pt/1.68 'SimSun',serif;color:#192f40}
-section{width:210mm;height:296mm;padding:22mm 24mm;position:relative;break-after:page}section:last-child{break-after:auto}
-h2{font:700 20pt 'Microsoft YaHei';margin:0 0 5mm;padding-bottom:3mm;border-bottom:1px solid #afc2cc}
-h3{font:700 13.5pt 'Microsoft YaHei';margin:5mm 0 2mm}
-p{margin:2mm 0}small{font-size:9.6pt;display:block;margin:4mm 0;color:#405361}
-section>small:last-child{position:absolute;bottom:10mm;left:24mm;right:24mm;border-top:1px solid #d3d8de;padding-top:2mm}
-figure{margin:3mm auto;text-align:center}img{width:100%;display:block;border:1px solid #c4d0d5}figcaption{font-size:10pt;margin-top:2mm}
-.flex{display:flex;align-items:center;justify-content:space-between}.flex img{width:49%}
-.flow{padding:6mm 1mm 3mm}.flow b{border:1px solid #506881;padding:2mm 4mm}.flow span{color:#a72b24}
-.cover{text-align:center;color:#111;padding-top:46mm;font:15pt/2 SimSun}.cover h1{font-size:29pt;margin:0 0 12mm}
-.cover div{display:flex;margin:0 auto 3mm;width:123mm;text-align:left}.cover b{width:32mm}.cover u{text-decoration:none;border-bottom:1px solid #333;text-align:center;flex:1;min-height:10mm}
-.cover footer{margin-top:20mm;font-size:16pt}
-</style><style>section{font-size:10.5pt;line-height:1.7}table{border-collapse:collapse;width:100%;font-size:10pt;margin:4mm 0}td,th{padding:1.6mm;border-bottom:1px solid #c1ced6;text-align:left}pre{white-space:pre-wrap;background:#eef2f4;padding:3mm;font:9pt/1.65 Consolas,SimSun}figure{margin:3mm auto}figure img{margin:auto}figcaption{font-size:9pt}.foot{position:absolute;bottom:10mm;font-size:9pt}.red{color:#a72b24}.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:4mm;text-align:center}.flow-grid div{border:1px solid #9eb5c4;padding:5mm 2mm}.source{font-size:9pt}</style><section class="cover"><h1>深 圳 大 学 实 验 报 告</h1><div><b>课程名称</b><u>Python程序设计</u></div><div><b>项目名称</b><u>多模态图文检索系统设计与实现</u></div><div><b>学　　院</b><u>人工智能学院</u></div><div><b>专　　业</b><u>人工智能</u></div><div><b>指导教师</b><u>樊超</u></div><div><b>报告人</b><u>席梓轩</u></div><div><b>学　　号</b><u>2025681060</u></div><div><b>实验时间</b><u>2026年12月15日</u></div><div><b>提交时间</b><u>2026年12月15日</u></div><p>Final Project　 山野之间 · 图文检索</p><footer>教务处制</footer></section><section><h2>1　目标与系统整合</h2>
-<p>将课程前四个项目整合为一个本地图文搜索应用。用户输入英文描述，系统返回相关图片；用户上传图片，系统返回图库中已有的文字描述。两种查询都显示 Top-K、余弦分数与候选柱状图。网页可以新增图文对并持久保存特征。</p>
-<figure><div class="flow-grid"><div>浏览器<br>英文查询 / 图片上传 / 新增图文</div><div>FastAPI + Uvicorn<br>表单验证与请求调度</div><div>NumPy OpenCLIP<br>图片、文本 → 512 维单位向量</div><div>JSON + NPZ 图库<br>原图、原文和两组特征</div></div>
-<p>查询编码 → 对应候选特征 → 余弦相似度 → 排序<br>排序结果 + Matplotlib 柱状图 → 返回浏览器</p><figcaption>图 1　网页、模型、图库和绘图模块之间的数据流</figcaption></figure>
-<h3>课程项目的复用方式</h3><table><tr><td>项目</td><td>本次使用方式</td></tr><tr><td>P1 图像编码</td><td>复用已验证的 Patch、多头注意力、Transformer 与图像单位化</td></tr><tr><td>P2 可视化</td><td>沿用 Agg 后台绘图、坐标标注和颜色区分，新增分数柱状图</td></tr><tr><td>P3 Web 开发</td><td>复用旅行照片、页面风格和上传交互经验；综合站使用 FastAPI</td></tr><tr><td>P4 多模态检索</td><td>复用文本编码器、相似度、排序和完整图文模型权重</td></tr></table><h3>本人完成的部分</h3>
-<p class="red">整合编码器和检索逻辑，设计图文数据库，开发双向查询 API、网页表单和图库新增，绘制并展示分数图，完成持久化、接口和浏览器验证。四张旅行照片及中文标题来自本人 P3 博客，英文检索描述按照片内容整理。</p>
-<p>课程提供模型权重及十条参考样例。代码、英文描述与报告整理使用 AI 辅助。本版为本地验收版，页面初始包含 14 条图文记录。</p>
-<p style="font-size:9pt">提交版本 v1.0.0<br>GitHub　https://github.com/xizixuan0103/final-multimodal-retrieval</p><small class="foot">Final Project　席梓轩　2025681060　　　　　　　　　　　　　　　　　1</small></section><section><h2>2　图文数据与检索实现</h2>
-<p>图库由 10 条课程记录和 4 条旅行记录组成。初始记录位于 gallery/seed.json，照片位于 gallery/images。记录保存稳定 ID、中文或英文标题、英文检索文本、图片文件名、分组与来源，原始行号保持一致。</p><table><tr><td>字段或文件</td><td>作用</td></tr><tr><td>image / text</td><td>用于显示的原图位置与存储文字</td></tr><tr><td>images [N,512]</td><td>每条记录的归一化图片特征</td></tr><tr><td>texts [N,512]</td><td>同一行的归一化文字特征</td></tr><tr><td>一组 JSON 与 NPZ</td><td>同一版本的记录与两组特征</td></tr><tr><td>current.json</td><td>指向完整版本的原子发布指针</td></tr></table><h3>两种查询</h3>
-<p>文搜图将英文查询编码为 [1,512]，与所选图片特征逐行点积。图搜文将上传图片编码，与所选文字特征点积。Top-K 按分数稳定降序排列，图库行号随结果一起返回。图表保留候选行号顺序，用深色标记最高分。</p>
-<h3>保存与重启</h3>
-<p>新增图文时只计算新增图片与描述的特征。先写新版本 JSON 和 NPZ，再用原子替换切换 current.json，最后更新内存中的同一组数组。提交失败时保持旧版本，并清理未发布的上传图片。进程内锁串行保护编码与提交，服务以单 worker 运行。</p>
-<p>启动时校验模型权重、种子记录和图片内容的 SHA-256，匹配则重用特征。测试中禁止调用编码方法后重新初始化，已有缓存仍成功加载，新增记录仍可检索。</p>
-<h3>输入与运行</h3>
-<p>接收 JPG、PNG、WebP，限制单图 15 MB、4000 万像素。按 EXIF 校正上传方向并转存 JPEG。查询临时文件在编码后清理。英文描述和 Top-K 等选项均由后端校验。</p>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>山野之间：多模态图文检索系统　席梓轩</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;color:#1c3046;font:11pt/1.63 SimSun;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{width:210mm;height:296.5mm;padding:17mm 21mm 18mm;break-after:page;position:relative}
+section:last-child{break-after:auto}h1,h2,h3,b,.flow,footer,caption,figcaption{font-family:"Microsoft YaHei"}h1{font-size:28pt}h2{font-size:19pt;margin:0 0 4mm;border-bottom:1.5px solid #356483;padding-bottom:3mm}
+h3{font-size:12.5pt;margin:5mm 0 1.5mm;color:#185571}p{margin:2.4mm 0}a{color:#0f5277}.own{color:#b01822}footer{position:absolute;bottom:10mm;left:21mm;right:21mm;border-top:1px solid #acc2d0;padding-top:2mm;color:#49667a;font-size:9pt;display:flex;justify-content:space-between}.cover{text-align:center;color:#122738;padding:30mm 30mm 17mm}
+.cover div{display:flex;text-align:left;width:134mm;margin:4.5mm auto;font:14pt/1.9 SimSun}.cover b{width:32mm}.cover span{flex:1;text-align:center;border-bottom:1px solid #333}.cover h1{margin:8mm 0 3mm}.cover h3{margin:0 0 17mm}.cover p{margin-top:16mm}
+.flow{display:flex;align-items:center;justify-content:space-between;font-size:9.8pt;text-align:center;margin-top:4mm}.flow div{background:#eaf2f7;padding:3mm 1mm;width:36mm}.flow strong{font-size:16pt;color:#416780}.flow small{font-size:9pt}
+figure{margin:3mm 0}figcaption{font-size:9pt;color:#395975;text-align:center;margin:1.8mm 0}table{width:100%;border-collapse:collapse;font-size:10.5pt}td,th{padding:2mm;border-bottom:1px solid #c2d4de;text-align:left}th{background:#e7f1f7}tr td:first-child{white-space:nowrap}.small{font-size:9.7pt}pre{font:10pt/1.55 Consolas;background:#eef3f6;padding:3mm;margin:2mm 0}
+.pair{display:flex;gap:4mm}.pair figure{width:82mm}.pair img{width:100%;display:block;border:1px solid #c8d5db}.land{display:flex;align-items:center;gap:5mm;margin-top:3mm}.land img{width:74mm}.land div{flex:1}.land h3{margin:0}
+</style><body><section class="cover"><h1>深 圳 大 学 实 验 报 告</h1><h3>Python 程序设计　Project 4 / Final Project</h3>
+<div><b>项目名称</b><span>山野之间：多模态图文检索系统</span></div><div><b>学　　院</b><span>人工智能学院</span></div><div><b>专　　业</b><span>人工智能</span></div><div><b>指导教师</b><span>樊超</span></div><div><b>报 告 人</b><span>席梓轩</span></div><div><b>学　　号</b><span>2025681060</span></div><div><b>实验日期</b><span>2026 年 12 月 15 日</span></div><p><b>项目代码与复现说明</b><br><a href="https://github.com/xizixuan0103/final-multimodal-retrieval">https://github.com/xizixuan0103/final-multimodal-retrieval</a></p><p>教务处制</p></section><section><main><h2>1　图文检索的实现与个人分工</h2>
+<p>我用英文搜索旅行照片，也能上传照片找回已有图注。两种查询共用同一个图库，网页显示最相关的前 K 条记录，并用柱状图展示每条候选的余弦相似度。</p>
+<figure><div class="flow"><div>浏览器<br><small>英文或图片</small></div><strong>→</strong><div class="own">FastAPI<br><small>接收并校验</small></div><strong>→</strong><div class="own">图文编码器<br><small>512 维向量</small></div><strong>→</strong><div class="own">图库匹配<br><small>点积与排序</small></div></div>
+<div style="text-align:right;padding-right:16mm;height:2.5mm;font-size:14pt;line-height:1.2">↓</div><div class="flow"><div class="own">检索页面<br><small>结果与图表</small></div><strong>←</strong><div class="own">Matplotlib<br><small>按行绘制分数</small></div><strong>←</strong><div>返回分数<br><small>保留图库行号</small></div><strong>←</strong><div class="own">读取记录<br><small>原图或原文</small></div></div>
+<figcaption>图 1　检索流程。红字表示本人实现或整合的环节，图库匹配后同时返回图文与分数。</figcaption></figure>
+<h3>课程代码和本次实现</h3>
+<table><tr><th>模块</th><th>课程基础</th><th class="own">本人完成的工作</th></tr>
+<tr><td>图像编码</td><td>P1 模型结构</td><td class="own">复用已完成的图像分块、注意力、残差和归一化。</td></tr>
+<tr><td>文本与匹配</td><td>P4 权重和预处理</td><td class="own">实现文本编码、图文点积与双向对比损失。</td></tr>
+<tr><td>图表</td><td>P2 绘图方法</td><td class="own">按图库原始行号画分数，突出最高分并支持下载。</td></tr>
+<tr><td>网页与图库</td><td>P3 旅行素材</td><td class="own">开发双向检索、上传和图库保存，验证重启与回退。</td></tr></table>
+<h3>两种输入如何比较</h3>
+<p>预处理模块将一批图片处理为 [B, 3, 224, 224] 的输入，图像编码器分块后通过 Transformer 提取图像特征。文本编码器接收 [B, 77] 的词元序列，通过 12 层因果注意力，取每行第一个结束标记 EOT 对应的向量并投影。两路输出经归一化后均为 [B, 512]。</p>
+<p>归一化使点积等于余弦相似度。将 N 张图片与 M 段文字的向量相乘，得到 N 行 M 列的分数矩阵。第 i 行第 j 列就是图片 i 与文字 j 的相似度。</p>
+<pre>scores = images @ texts.T       # [N, 512] @ [512, M] = [N, M]</pre>
+<h3>调试记录</h3><p>图库按分组筛选后，候选列表的起始索引是 0，但旅行照片在完整图库中从第 11 行开始。我先查回对应的原始索引，再加 1 作为显示行号，避免网页与柱状图指向不同的照片。</p><p class="small">课程提供预训练权重、预处理与参考样例。本实验使用已有权重进行推理和损失验证。代码、英文图注和报告整理使用 AI 辅助。课程图文出处保存在 gallery/seed.json。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　1 / 3</span></footer></section><section><main><h2>2　双向检索与模型验证</h2>
+<p>在 10 条课程记录中，输入短语 a panda 时，模型比较 10 张图片。上传熊猫图时，模型改为比较 10 段完整英文描述。两次查询都把第 08 行排在首位。</p>
+<div class="pair"><figure><img src="../screenshots/text-search-workspace.png"><figcaption>图 2　英文搜图，熊猫照片得分 0.713279</figcaption></figure><figure><img src="../screenshots/image-search-workspace.png"><figcaption>图 3　图片搜文，成都熊猫图注得分 0.811976</figcaption></figure></div>
+<h3>同一条记录为什么有两个分数？</h3>
+<p>文字查询只有两个单词，反向查询比较的是图库里的完整图注与标题。两组输入不同，点积也会不同。网页还会把上传图片重新保存为 JPEG，因此网页图搜文得分与命令行读取原图时的 0.811886 略有差异。余弦分数仅用于相对排序。</p>
+<h3>数值与案例检查</h3>
+<p class="own">我把成对图文的相似度乘以温度缩放系数，分别对矩阵及其转置逐行计算交叉熵，再取两个方向的平均值。求指数前先减去该行最大值，避免数值溢出。</p>
+<table><tr><th>检查项目</th><th>实测结果</th></tr>
+<tr><td>与教师 FP32 参考的最大绝对误差</td><td>图像 3.58 × 10⁻⁷，文本 2.63 × 10⁻⁷</td></tr>
+<tr><td>10 对样本的对称对比损失</td><td>1.2922 × 10⁻⁵</td></tr>
+<tr><td>教师精选案例</td><td>文搜图 5/5，图搜文 5/5</td></tr></table>
+<p class="small">10 个案例只用于核对实现。原始 CSV 含 20,000 条元数据，以上结果不能推算全量检索准确率。完整数值见 results/metrics.json 和 results/browser-checks.json。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　2 / 3</span></footer></section><section><main><h2>3　个人旅行图库与复现方法</h2>
+<div class="land"><img src="../screenshots/travel-search-workspace.png"><div><h3>在四张旅行照片中寻找雪场</h3>
+<p>我把阿勒泰、三亚、哈尔滨和桂林的旅行照片加入课程图库，每张照片配一段英文描述。初始图库共有 14 条记录。</p>
+<p>选择旅行照片，输入 a snowy ski resort at night。第 11 行阿勒泰雪场得分 0.7664，在四张照片中排名第一。</p></div></div>
+<figcaption>图 4　旅行图库中的检索结果。蓝色深柱对应第 11 行。</figcaption>
+<h3>怎样保证图片与图注一一对应？</h3>
+<p>JSON 保存图片路径、标题和原文。NPZ 中的图像和文本特征各有 14 行、512 列。三者按相同行序保存。筛选图库后，程序先将排名映射回原始行号，再读取对应的图片或文字。</p>
+<p class="own">我在新增时只编码新的一对图文。程序先写完整的新 JSON 和 NPZ，再切换 current.json。模拟切换失败后，旧版记录和图片仍可用。重新启动时，程序核对文件摘要，命中缓存便直接读取特征。</p>
+<h3>功能检查与限制</h3>
+<table><tr><td>独立图库测试</td><td>新增、重启、缓存复用和写入失败回退均通过。</td></tr>
+<tr><td>网页测试</td><td>两种查询和手机布局通过。无效图片、空查询和非法参数均被拒绝。</td></tr>
+<tr><td>使用范围</td><td>面向本机英文检索。图搜文只返回已有图注，结果受图库内容影响。</td></tr></table>
+<h3>复现步骤</h3>
+<p>下载仓库，将课程 P4 完整权重 openclip.npz 放到 clip.py 同级。Windows 可双击 start.cmd 启动，等待模型就绪。手动运行时，在 Python 虚拟环境内依次执行以下命令。</p>
 <pre>python -m pip install -r requirements.txt
-python launch.py
-# 浏览器访问 http://127.0.0.1:8766/</pre>
-<p>本机提供完整 P4 权重，使用 CPU 推理。双击 start.cmd 可创建独立环境并启动网站。个人新增图库保存在 data/，备份时与 gallery/ 一起保存。</p>
-<small class="foot">Final Project　席梓轩　2025681060　　　　　　　　　　　　　　　　　2</small></section><section><h2>3　网页双向检索结果</h2>
-<p>课程图库中，a panda 查询得到第 08 行熊猫图，分数 0.713279。上传该熊猫图后，匹配第 08 行完整文字描述，分数 0.811976。上传过程重新编码 JPEG，分数与直接读原图的结果有轻微差异。</p>
-<figure><img style="width:110mm" src="../screenshots/text-search-workspace.png"><figcaption>图 2　文字找图，卡片排序与候选分数图同时展示</figcaption></figure>
-<figure><img style="width:110mm" src="../screenshots/image-search-workspace.png"><figcaption>图 3　图片找描述，展示上传图、原始文本和分数</figcaption></figure>
-<small class="foot">Final Project　席梓轩　2025681060　　　　　　　　　　　　　　　　　3</small></section><section><h2>4　旅行图库与验证</h2>
-<p>在四张旅行照片中，英文查询 a snowy ski resort at night 将阿勒泰雪夜照片排在第一，余弦分数 0.766436。照片、标题与描述均来自持久图库中的对应行。</p>
-<figure><img style="width:118mm" src="../screenshots/travel-search-workspace.png"><figcaption>图 4　旅行图文检索，最高分与深色柱均对应第 11 行</figcaption></figure>
-<table><tr><td>检查项</td><td>结果</td></tr><tr><td>P4 独立数值参考与精选案例</td><td>通过，10/10</td></tr><tr><td>浏览器文字检索、图片检索、旅行检索</td><td>通过</td></tr><tr><td>网页新增图文并再次检索</td><td>通过，使用独立测试库</td></tr><tr><td>缓存重载、记录保留、失败提交回退</td><td>通过</td></tr><tr><td>无效图片、空查询、无效图库与 Top-K</td><td>拒绝并提示</td></tr><tr><td>390 像素手机布局、JavaScript 错误检查</td><td>通过，无脚本错误</td></tr></table><p>模型以英文文本为主，结果取决于描述、图像特征与候选图库。余弦分数用于排序，不能直接解释为成功概率。十案例通过率仅描述该组测试。当前服务供本地展示，公网运行还需用户认证与部署配置。</p>
-<p class="source">资料来源为课程 Final 课件与 P4 学生包。FastAPI 表单文件接口参考官方文档；报告版式参考深圳大学实验报告模板。原始图文来源保存在 gallery/seed.json。详细日志、测量结果和截图分别在 results/ 与 screenshots/。</p>
-<small class="foot">Final Project　席梓轩　2025681060　　　　　　　　　　　　　　　　　4</small></section><section style="color:black;padding:30mm 20mm"><div style="height:227mm;border:1.2px solid;padding:13mm 7mm">
-<b>指导教师批阅意见：</b><p style="margin-top:73mm"><b>成绩评定：</b></p><div style="text-align:right;margin:36mm 12mm 25mm">指导教师签字：　　　　　　　　　<br><br>年　　　月　　　日</div><b>备注：</b></div>
-<div style="font-size:10pt;margin:3mm 0">注：1、报告内的项目或内容设置，可根据实际情况加以调整和补充。<br>　　2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。</div></section>
+python -B test.py --check
+python -B verify_gallery.py
+python launch.py</pre>
+<p class="small">项目仓库　<a href="https://github.com/xizixuan0103/final-multimodal-retrieval">https://github.com/xizixuan0103/final-multimodal-retrieval</a><br>网页地址　http://127.0.0.1:8766/　　运行环境、课程资料和测试日志见 README。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　3 / 3</span></footer></section></body></html>

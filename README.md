@@ -1,22 +1,46 @@
-# 山野之间 · 多模态图文检索
+# 山野之间：多模态图文检索系统
 
-Final 综合项目。输入英文文字找图片，上传照片找已有文字描述，网页展示 Top-K、余弦分数和 Matplotlib 柱状图。模型沿用本人完成的 NumPy OpenCLIP，网页使用课程 Final 课件指定的 FastAPI 和 Uvicorn。
+深圳大学 Python 程序设计，Project 4 / Final Project。席梓轩，人工智能专业，指导教师樊超。
 
-## 启动
+[实验报告 PDF](report/Final-Report.pdf) · [答辩 PPT](report/Project4-Final.pptx) · [演示说明](面试演示.md) · [提交版本 v2.0.0](https://github.com/xizixuan0103/final-multimodal-retrieval/tree/v2.0.0)
 
-本机完整目录已附 openclip.npz。双击 start.cmd，首次运行会创建 .venv、安装 requirements.txt，然后打开 <http://127.0.0.1:8766/>。保留启动窗口，按 Ctrl+C 关闭。依赖安装完成后可在本地离线运行。
+同一套 NumPy OpenCLIP 模型同时支持命令行和 FastAPI 网页。输入英文找图片，上传图片查找图库已有的英文描述。网页返回前 K 个结果，并用 Matplotlib 显示每条候选记录的余弦分数。
 
-源码压缩包排除了约 613 MB 的 openclip.npz。使用压缩包时，将课程 P4 完整图文权重复制到 README 所在目录。P1 的图像专用权重不能替代 P4 的完整权重。
+![实际网站首页](screenshots/preview.png)
 
-手动启动时，在本 README 所在目录打开 PowerShell。
+## 从 GitHub 复现
+
+1. 下载本仓库并解压，使用 Python 3.10 或更新版本。实测环境见 [依赖记录](results/tested-environment.txt)。
+2. 从课程 P4 学生包复制完整的 **openclip.npz** 到本仓库根目录，与 clip.py 同级。GitHub 和源码压缩包均不含该文件。P1 权重缺少文本参数。完整文件为 613,030,292 字节，SHA-256 为 `462e438871d75a33e1d98ad7c02101d1e6b31476214167fc79747f4030a964bd`。
+3. Windows 可双击 start.cmd 自动建环境、安装依赖并打开浏览器。也可以在仓库根目录逐行执行以下 PowerShell 命令。
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B test.py --check
+.\.venv\Scripts\python.exe -B verify_gallery.py
 .\.venv\Scripts\python.exe launch.py
 ```
 
-Python 3.10 以上。FastAPI、Uvicorn、NumPy、Pillow、python-multipart 和 Matplotlib 为运行依赖。默认 CPU 执行，单个服务进程，BLAS 线程数为 4。不要启用多个 Uvicorn worker 同时修改同一份图库。
+macOS 和 Linux 使用 python3 创建环境，随后将解释器路径换成 `.venv/bin/python`。依赖安装后，模型可在 CPU 上离线运行。访问 <http://127.0.0.1:8766/>，等待“模型就绪”。保持窗口开启，按 Ctrl+C 结束。仅供本机演示，图库写入使用单进程。
+
+## 核对结果
+
+- `test.py --check` 检查教师 FP32 参考、双向交叉熵与 5 个文搜图、5 个图搜文案例。预期输出 `Passed 10/10`。每次查询在 10 个候选中比较，结果仅适用于这组样例。
+- `verify_gallery.py` 使用临时图库测试两种方向、旅行图库、新增照片、重启读取和写入失败回退，结束后清理临时文件。对照 [模型日志](results/check.txt)、[误差与维度](results/metrics.json)、[浏览器记录](results/browser-checks.json) 和 [图库自测](results/gallery-check.txt)。
+- 命令行在激活环境后执行 `python test.py --text "a panda"` 或 `python test.py --image gallery/images/course-08.jpg`。两者首位都是 08，分数约为 0.713279 和 0.811886。网页对上传图片重存 JPEG 后得到 0.811976。
+- 网页选择旅行照片，输入 `a snowy ski resort at night`，第 11 行阿勒泰排第一，约 0.7664。
+
+## 模型实现与原始练习
+
+| 练习 | 入口 | 本人实现与复用 |
+| --- | --- | --- |
+| 01–06 | [图像编码](image_encoder.py) | 沿用 P1 的图像分块、多头注意力、残差与图像特征归一化 |
+| 07 | [文本编码](text_encoder.py) | 12 层因果注意力，提取首个 EOT 的向量，投影后归一化 |
+| 08 | [相似度](clip.py) | N 张图和 M 段文本通过 images @ texts.T 得到 N × M 分数矩阵 |
+| 09 | [对称损失](clip.py) | 对配对样本缩放分数，按行减最大值，分别计算两个方向的交叉熵后取平均 |
+
+模型文件中的 TODO 编号与 Step 注释保留课程题号，计算已实现。教师提供权重及参考数据，未重新训练。根目录 data.csv 有 20,000 条元数据，实际演示照片使用 demo_data 下的 10 条样本与个人旅行照片。[原始说明](README-course.md)、CHECKS.json 和 SOURCE-MANIFEST.json 记录课程发放时状态。当前版本的执行结果以 results/ 为准。
 
 ## 使用
 
@@ -40,7 +64,7 @@ gallery/images 保存初始图像。data/images 保存通过页面新增的图�
 
 重启时核对模型、种子记录及图片的 SHA-256，相同则加载已有特征。模型或图片变化时重算特征。备份个人图库时一起复制 gallery/ 和 data/，请保留原始照片。data/ 默认不会进入 Git 仓库。
 
-测试在 work 下的独立目录运行。正式网站初始为 14 条，不含自动化测试新增记录。
+自动化测试使用独立的临时图库。正式网站初始为 14 条，不含自动化测试新增记录。
 
 ## 项目整合
 
@@ -53,24 +77,6 @@ gallery/images 保存初始图像。data/images 保存通过页面新增的图�
 
 app.py 负责页面、表单文件接收和 API，retrieval.py 负责模型及查询，gallery_store.py 保存一致的图库版本，visualization.py 绘图，static/ 为前端。P3 的 Django 博客保留为独立作业。
 
-## 检查与材料
+## 资料来源
 
-```powershell
-.\.venv\Scripts\python.exe -B test.py --check
-```
-
-该命令运行 P4 的教师参考与十案例检查。浏览器实际测试结果在 results/browser-checks.json，缓存重载和失败提交检查在 results/storage-checks.json，模型检查日志在 results/model-check.txt。
-
-screenshots/ 为实际界面截图。report/ 为直接排版 PDF 和可编辑 HTML 报告。报告中个人贡献标红，包含架构、数据库、实际检索与验证结果。
-
-本服务默认仅监听本机地址，适用于课程展示。网页管理入口供本机使用。将来如需公网运行，应先增加用户认证与相应部署配置。
-
-## 来源
-
-模型与前十条记录来自课程 P4 学生包，原始来源链接保留在 demo_data/cases.json 与 gallery/seed.json。四张旅行照片和雪山背景由 Xi Zixuan 提供。英文检索描述、应用开发和报告整理使用 AI 辅助。
-
-FastAPI 的表单与文件接收参考官方文档 <https://fastapi.tiangolo.com/tutorial/request-forms-and-files/>。报告版式参考 <https://github.com/ChaoFan996/Experiment-Report-Template-SZU>。
-
-## 提交版本
-
-公有仓库 <https://github.com/xizixuan0103/final-multimodal-retrieval>，版本标签 v1.0.0。报告在 [report/Final-Report.pdf](report/Final-Report.pdf)，本地实测环境见 results/tested-environment.txt。
+课程提供模型权重与样例，原始图文链接见 [图库记录](gallery/seed.json)。席梓轩提供旅行照片和雪山背景，开发、英文图注和报告整理使用 AI 辅助。[实验报告可编辑源文件](report/report.html) 可在本地打开，打印时选择 A4 并启用背景图形。报告版式参考[深圳大学实验报告模板](https://github.com/ChaoFan996/Experiment-Report-Template-SZU)，文件上传接口参考 [FastAPI 文档](https://fastapi.tiangolo.com/tutorial/request-forms-and-files/)。
