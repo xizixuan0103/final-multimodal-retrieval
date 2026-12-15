@@ -2,7 +2,7 @@
 
 深圳大学 Python 程序设计，Project 4 / Final Project。席梓轩，人工智能专业，指导教师樊超。
 
-[实验报告 PDF](report/Final-Report.pdf) · [答辩 PPT](report/Project4-Final.pptx) · [演示说明](面试演示.md) · [提交版本 v2.0.0](https://github.com/xizixuan0103/final-multimodal-retrieval/tree/v2.0.0)
+[实验报告 PDF](report/Final-Report.pdf) · [答辩 PPT](report/Project4-Final.pptx) · [演示说明](面试演示.md) · [提交版本 v2.0.1](https://github.com/xizixuan0103/final-multimodal-retrieval/tree/v2.0.1)
 
 同一套 NumPy OpenCLIP 模型同时支持命令行和 FastAPI 网页。输入英文找图片，上传图片查找图库已有的英文描述。网页返回前 K 个结果，并用 Matplotlib 显示每条候选记录的余弦分数。
 
