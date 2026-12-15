@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>山野之间 · 图文检索</title>
+<link rel="stylesheet" href="/static/site.css"><script src="/static/site.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/">山野之间 <span>图文检索</span></a>
+<div class="nav"><span id="status" role="status">正在准备模型与图库…</span><button id="openGallery" disabled>管理图库 ↗</button></div>
+</div></header>
+<main>
+<section class="intro">
+  <div class="scenery"><img src="/static/snow.jpg" alt="雪山与村庄灯光"></div>
+  <div class="wrap intro-copy"><p class="eyebrow">BEYOND THE PEAKS</p><h1>用文字找风景<br>用照片找描述</h1>
+  <p>在旅行照片与课程图库中，寻找相近的画面和文字。</p></div>
+</section>
+<section class="wrap workspace">
+<aside class="panel">
+  <div class="tabs" role="tablist" aria-label="检索方式">
+    <button role="tab" aria-selected="true" aria-controls="textQuery" id="textTab">文字找图</button>
+    <button role="tab" aria-selected="false" aria-controls="imageQuery" id="imageTab">图片找描述</button>
+  </div>
+  <form id="searchForm">
+    <div id="textQuery" role="tabpanel" aria-labelledby="textTab">
+      <label for="query">英文描述</label>
+      <textarea id="query" rows="4" maxlength="500" placeholder="a snowy ski resort at night"></textarea>
+      <div class="samples"><button type="button" data-query="a snowy ski resort at night">雪夜滑雪场</button><button type="button" data-query="a rocky cliff by the sea">海边岩壁</button><button type="button" data-query="a panda">熊猫</button></div>
+    </div>
+    <div id="imageQuery" role="tabpanel" aria-labelledby="imageTab" hidden>
+      <label for="queryImage">选择查询照片</label>
+      <label class="upload" for="queryImage"><span id="fileLabel">点击选择 JPG、PNG 或 WebP</span><input type="file" id="queryImage" accept="image/jpeg,image/png,image/webp"><img id="preview" alt="查询图片预览" hidden></label>
+      <small>单张不超过 15 MB。查询图片用于本次检索。</small>
+    </div>
+    <div class="options">
+      <div><label for="scope">检索图库</label><select id="scope"><option value="all">全部图库</option><option value="travel">旅行照片</option><option value="course">课程样例</option><option value="custom">新增照片</option></select></div>
+      <div><label for="topK">返回数量</label><select id="topK"><option value="1">Top 1</option><option value="3" selected>Top 3</option><option value="5">Top 5</option><option value="10">Top 10</option></select></div>
+    </div>
+    <button class="primary" id="searchButton" disabled>开始检索</button>
+    <p id="searchStatus" class="feedback" role="status"></p>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+  <p class="hint">模型主要使用英文文本。相似度越高，表示特征越接近。</p>
+</aside>
+<div class="content">
+  <div class="section-head"><h2 id="resultTitle">图库预览</h2><span id="summary"></span></div>
+  <div id="cards" class="cards" aria-live="polite"><p class="muted">模型加载完成后显示图库。</p></div>
+  <section id="chartPanel" class="chart-panel" hidden>
+    <div class="section-head"><h2>相似度分布</h2><a id="downloadChart" download="similarity.png">下载图表 ↓</a></div>
+    <p class="muted">横轴按图库行号排列，深色柱表示最高分。</p>
+    <div class="chart-viewport" tabindex="0" aria-label="相似度图表，窄屏可左右滚动"><img id="chart" alt="所有候选记录的余弦相似度柱状图"></div>
+    <details><summary>查看每条记录的分数</summary><table><thead><tr><th>图库行号</th><th>记录 ID</th><th>余弦相似度</th></tr></thead><tbody id="scoreRows"></tbody></table></details>
+  </section>
+</div>
+</section>
+</main>
+<footer><div class="wrap bar"><span>Xi Zixuan · 山野之间</span><span>NumPy OpenCLIP · 本地 CPU 检索</span></div></footer>
+<dialog id="galleryDialog">
+<div class="section-head"><h2>管理图库</h2><button id="closeGallery" aria-label="关闭图库">关闭 ×</button></div>
+<p class="muted">每张照片保存一条描述，同时计算图片与文字特征。</p>
+<form id="addForm">
+  <div class="two"><div><label for="title">照片标题</label><input id="title" name="title" maxlength="150" required placeholder="例如：雪夜滑雪场"></div>
+    <div><label for="newImage">照片</label><input id="newImage" name="image" type="file" accept="image/jpeg,image/png,image/webp" required></div></div>
+  <label for="caption">英文检索描述</label><textarea id="caption" name="text" rows="3" maxlength="500" required placeholder="例如：A snowy ski resort illuminated by lights at night."></textarea>
+  <div class="section-head"><small>支持 JPG、PNG、WebP，每张不超过 15 MB。</small><button class="primary" id="addButton">添加并编码</button></div>
+  <p id="addStatus" role="status"></p>
+</form>
+<h3>已保存的记录</h3><div id="galleryRows" class="gallery-rows"></div>
+</dialog>
+</body></html>

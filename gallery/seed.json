@@ -1,0 +1,114 @@
+[
+  {
+    "id": "course-01",
+    "title": "For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+    "text": "Naomi Watts at home with “Swing,” a 2011 work in graphite and ink on paper by Alison Simmons, left, and “Tumbling Boy” by Scott Avett. For Naomi Watts, Art Is Like a Tattoo. She Explains How.",
+    "group": "course",
+    "image": "course-01.jpg",
+    "source": "https://www.nytimes.com/2018/10/04/arts/design/naomi-watts-show-us-your-wall.html"
+  },
+  {
+    "id": "course-02",
+    "title": "Celebrating America, Scoop by Frosty Scoop",
+    "text": "At Island Pops, soursop and rum raisin ice creams are served beneath a sorbet of sorrel, the flowers steeped with cinnamon and cloves — a memory of a Caribbean Christmas. Celebrating America, Scoop by Frosty Scoop",
+    "group": "course",
+    "image": "course-02.jpg",
+    "source": "https://www.nytimes.com/2019/07/02/dining/ice-cream-shops.html"
+  },
+  {
+    "id": "course-03",
+    "title": "Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+    "text": "Mary Todd Lincoln, around 1863. Was Mary Todd Lincoln Driven 'Mad' by a Vitamin Deficiency?",
+    "group": "course",
+    "image": "course-03.jpg",
+    "source": "https://www.nytimes.com/2016/07/09/health/mary-todd-lincoln-anemia-vitamin-b12.html"
+  },
+  {
+    "id": "course-04",
+    "title": "Millennial Moms-to-Be Don't Hide the Bump",
+    "text": "Hatch, a modern maternity shop on Bleecker Street. Millennial Moms-to-Be Don't Hide the Bump",
+    "group": "course",
+    "image": "course-04.jpg",
+    "source": "https://www.nytimes.com/2018/01/31/fashion/maternity-fashion-millennial-pregnancy-hatch.html"
+  },
+  {
+    "id": "course-05",
+    "title": "Using the Airbnb Model to Protect the Environment",
+    "text": "Migratory dunlins flying over a field flooded as part of the Nature Conservancy’s BirdReturns program. Using the Airbnb Model to Protect the Environment",
+    "group": "course",
+    "image": "course-05.jpg",
+    "source": "https://www.nytimes.com/2017/12/29/business/economy/airbnb-protect-environment.html"
+  },
+  {
+    "id": "course-06",
+    "title": "The Athletic Lays Off 8 Percent of Staff",
+    "text": "Alex Mather, left, and Adam Hansmann, co-founders of the subscription-based sports news website, The Athletic, pose for a portrait in their headquarters in San Francisco in 2017. The Athletic Lays Off 8 Percent of Staff",
+    "group": "course",
+    "image": "course-06.jpg",
+    "source": "https://www.nytimes.com/2020/06/05/sports/the-athletic-layoffs.html"
+  },
+  {
+    "id": "course-07",
+    "title": "Weekend Auto Calendar: Pebble, Pebble Everywhere",
+    "text": "According to RM Auctions' presale estimate, this 1948 Tucker 48 could sell for as much as $1.6 million. Weekend Auto Calendar: Pebble, Pebble Everywhere",
+    "group": "course",
+    "image": "course-07.jpg",
+    "source": "https://www.nytimes.com/2014/08/16/automobiles/weekend-auto-calendar-pebble-pebble-everywhere.html"
+  },
+  {
+    "id": "course-08",
+    "title": "In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+    "text": "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding. In Chengdu, Finding Peace in Parks and Heat in Cuisine",
+    "group": "course",
+    "image": "course-08.jpg",
+    "source": "https://www.nytimes.com/2018/02/16/travel/chengdu-china-budget-affordable-food.html"
+  },
+  {
+    "id": "course-09",
+    "title": "Met Museum Plans Michelangelo Exhibition",
+    "text": "\"Archers Shooting at a Herm\" is one of the 150 drawings by Michelangelo that will be on display this fall at the Metropolitan Museum of Art. Met Museum Plans Michelangelo Exhibition",
+    "group": "course",
+    "image": "course-09.jpg",
+    "source": "https://www.nytimes.com/2017/05/08/arts/design/met-museum-michelangelo-exhibition.html"
+  },
+  {
+    "id": "course-10",
+    "title": "Preserving the Past for Museum Visitors of the Future",
+    "text": "A still from a video shows Lydia Vagts, a painting conservator at the Museum of Fine Arts, Boston, with “Houses at Auvers” by van Gogh. Preserving the Past for Museum Visitors of the Future",
+    "group": "course",
+    "image": "course-10.jpg",
+    "source": "https://www.nytimes.com/2019/10/23/arts/design/museum-conservators-public.html"
+  },
+  {
+    "id": "travel-01",
+    "title": "阿勒泰｜奔赴一场冬日的冰雪之约",
+    "text": "A snowy ski resort at night, with illuminated ski slopes, chairlifts and falling snow in Altay, Xinjiang.",
+    "group": "travel",
+    "image": "travel-01.jpg",
+    "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理"
+  },
+  {
+    "id": "travel-02",
+    "title": "三亚｜奔赴一场阳光与大海的约定",
+    "text": "A rocky cliff overlooking the blue sea and ocean waves in Sanya, Hainan.",
+    "group": "travel",
+    "image": "travel-02.jpg",
+    "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理"
+  },
+  {
+    "id": "travel-03",
+    "title": "哈尔滨｜邂逅一座充满异域风情的冰城",
+    "text": "People gathered around a tall illuminated monument in a public square at night in Harbin.",
+    "group": "travel",
+    "image": "travel-03.jpg",
+    "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理"
+  },
+  {
+    "id": "travel-04",
+    "title": "桂林｜走进山水之间，感受自然之美",
+    "text": "Bamboo rafts on a calm river surrounded by green karst mountains in Guilin, Guangxi.",
+    "group": "travel",
+    "image": "travel-04.jpg",
+    "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理"
+  }
+]

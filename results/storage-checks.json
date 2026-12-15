@@ -1,0 +1,8 @@
+{
+  "restart_retains_added_record": true,
+  "cached_features_reused_without_encoding": true,
+  "unit_vectors": true,
+  "failed_commit_preserves_previous_snapshot": true,
+  "failed_commit_removes_unpublished_image": true,
+  "records": 15
+}
