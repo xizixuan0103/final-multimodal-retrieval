@@ -1,5 +1,5 @@
 const get = id => document.getElementById(id);
-const groupNames = {course: '课程样例', travel: '旅行照片', custom: '新增照片'};
+const groupNames = {course: '课程样例', custom: '新增照片'};
 let records = [];
 let ready = false;
 let busy = false;
@@ -83,23 +83,63 @@ function card(record, rank) {
   return article;
 }
 
-function previewGallery() {
+// 翻页只改变可见的卡片。检索请求仍以整个选中分组为候选集。
+const pageSize = 5;
+let galleryPage = 1;
+
+function renderPager(id, totalPages) {
+  const nav = get(id);
+  nav.replaceChildren();
+  nav.hidden = totalPages < 2;
+  if (nav.hidden) return;
+  function addButton(label, target, current = false) {
+    const button = node('button', label);
+    button.type = 'button';
+    button.disabled = target < 1 || target > totalPages;
+    if (current) button.setAttribute('aria-current', 'page');
+    button.onclick = () => {
+      if (current) return;
+      previewGallery(target);
+      get('resultTitle').focus({preventScroll: true});
+      get('resultTitle').scrollIntoView({block: 'start'});
+    };
+    nav.append(button);
+  }
+  addButton('上一页', galleryPage - 1);
+  for (let n = 1; n <= totalPages; n++) {
+    addButton(String(n), n, n === galleryPage);
+  }
+  addButton('下一页', galleryPage + 1);
+}
+
+function previewGallery(page = 1) {
   const scope = get('scope').value;
   const selected = records.filter(row => scope === 'all' || row.group === scope);
-  const preview = scope === 'all' ? [
-    ...selected.filter(row => row.group === 'travel'),
-    ...selected.filter(row => row.group !== 'travel'),
-  ].slice(0, 6) : selected.slice(0, 6);
-  get('resultTitle').textContent = '图库预览';
-  get('summary').textContent = selected.length + ' 条记录';
+  const pages = Math.ceil(selected.length / pageSize);
+  galleryPage = Math.max(1, Math.min(page, pages));
+  const start = (galleryPage - 1) * pageSize;
+  const preview = selected.slice(start, start + pageSize);
+  get('resultTitle').textContent = '浏览图库';
+  get('summary').textContent = pages
+    ? '第 ' + galleryPage + ' / ' + pages + ' 页 · 共 ' + selected.length + ' 条'
+    : '共 0 条';
+  get('searchStatus').textContent = '';
+  get('error').hidden = true;
   get('chartPanel').hidden = true;
+  get('backGallery').hidden = true;
+  for (const id of ['pager', 'pagerBottom']) renderPager(id, pages);
+  get('cards').classList.add('browse');
   get('cards').replaceChildren(...preview.map(record => card(record)));
   if (!preview.length) get('cards').append(node('p', '这里还没有照片，可以先在「管理图库」中添加。', 'muted'));
 }
-get('scope').onchange = previewGallery;
+get('scope').onchange = () => previewGallery(1);
+get('backGallery').onclick = () => previewGallery(galleryPage);
 
 // 结果按相似度排序，图表保留原始行号，便于跨查询比较。
 function showResults(data, queryLabel) {
+  get('cards').classList.remove('browse');
+  get('pager').hidden = get('pagerBottom').hidden = true;
+  get('backGallery').hidden = false;
   get('resultTitle').textContent = data.direction === 'text' ? '图片结果' : '文字匹配结果';
   get('summary').textContent = data.count + ' 个候选 · ' + data.elapsed.toFixed(2) + ' 秒';
   get('cards').replaceChildren(...data.results.map((record, index) => card(record, index + 1)));
@@ -134,7 +174,7 @@ get('searchForm').onsubmit = async event => {
     }
     label = file.name; form.set('image', file);
   }
-  busy = true; get('searchButton').disabled = true; get('searchButton').textContent = '正在检索…';
+  busy = true; get('scope').disabled = true; get('openGallery').disabled = true; get('searchButton').disabled = true; get('searchButton').textContent = '正在检索…';
   get('searchStatus').textContent = '正在计算特征与匹配分数…';
   try {
     const data = await api('/api/search/' + direction, {method: 'POST', body: form});
@@ -143,7 +183,7 @@ get('searchForm').onsubmit = async event => {
     get('error').textContent = error.message; get('error').hidden = false;
     get('searchStatus').textContent = '';
   } finally {
-    busy = false; get('searchButton').disabled = !ready; get('searchButton').textContent = '开始检索';
+    busy = false; get('scope').disabled = false; get('openGallery').disabled = false; get('searchButton').disabled = !ready; get('searchButton').textContent = '开始检索';
   }
 };
 

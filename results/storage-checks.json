@@ -4,5 +4,7 @@
   "unit_vectors": true,
   "failed_commit_preserves_previous_snapshot": true,
   "failed_commit_removes_unpublished_image": true,
-  "records": 15
+  "records": 11,
+  "initial_course_records": 10,
+  "isolated_test": true
 }

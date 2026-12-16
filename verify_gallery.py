@@ -7,6 +7,7 @@ from unittest.mock import patch
 for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[name] = "4"
 
+import numpy as np
 from gallery_store import ROOT
 from retrieval import RetrievalService, normalized_image
 
@@ -16,13 +17,16 @@ def check():
     with TemporaryDirectory(dir=ROOT, prefix=".gallery-test-") as folder:
         service = RetrievalService(folder)
         service.initialize()
-        assert len(service.records) == 14
-        assert service.images.shape == service.texts.shape == (14, 512)
+        assert len(service.records) == 10
+        assert service.images.shape == service.texts.shape == (10, 512)
+        assert [r["id"] for r in service.records] == [f"course-{i:02d}" for i in range(1, 11)]
+        for features in (service.images, service.texts):
+            assert np.allclose(np.linalg.norm(features, axis=1), 1, atol=1e-5)
         photo = normalized_image((ROOT / "gallery/images/course-08.jpg").read_bytes())
         for direction, query, group, row, count in [
             ("text", "a panda", "course", 8, 10),
             ("image", photo, "course", 8, 10),
-            ("text", "a snowy ski resort at night", "travel", 11, 4),
+            ("text", "a panda", "all", 8, 10),
         ]:
             answer = service.search(direction, query, 3, group)
             first = answer["results"][0]
@@ -51,7 +55,7 @@ def check():
                 raise AssertionError("failure was not triggered")
         assert previous == service.store.pointer.read_bytes()
         assert photos == set((service.store.directory / "images").iterdir())
-        assert len(service.records) == 15
+        assert len(service.records) == 11
         print("PASS: rollback preserves records, image files and active version")
 
 

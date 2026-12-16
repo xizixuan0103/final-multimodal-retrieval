@@ -1,4 +1,20 @@
 {
+  "gallery_pages": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  ],
   "text_to_image": {
     "direction": "text",
     "results": [
@@ -10,7 +26,7 @@
         "group": "course",
         "image": "/api/images/course-08",
         "source": "https://www.nytimes.com/2018/02/16/travel/chengdu-china-budget-affordable-food.html",
-        "score": 0.7132793664932251
+        "score": 0.7132792472839355
       },
       {
         "id": "course-05",
@@ -37,22 +53,22 @@
       {
         "row": 1,
         "id": "course-01",
-        "score": 0.4982653856277466
+        "score": 0.4982653260231018
       },
       {
         "row": 2,
         "id": "course-02",
-        "score": 0.5358325242996216
+        "score": 0.5358324646949768
       },
       {
         "row": 3,
         "id": "course-03",
-        "score": 0.5264472365379333
+        "score": 0.5264471769332886
       },
       {
         "row": 4,
         "id": "course-04",
-        "score": 0.5214373469352722
+        "score": 0.521437406539917
       },
       {
         "row": 5,
@@ -62,7 +78,7 @@
       {
         "row": 6,
         "id": "course-06",
-        "score": 0.4392961859703064
+        "score": 0.4392961263656616
       },
       {
         "row": 7,
@@ -72,80 +88,21 @@
       {
         "row": 8,
         "id": "course-08",
-        "score": 0.7132793664932251
+        "score": 0.7132792472839355
       },
       {
         "row": 9,
         "id": "course-09",
-        "score": 0.4909459948539734
+        "score": 0.4909459054470062
       },
       {
         "row": 10,
         "id": "course-10",
-        "score": 0.5398274660110474
+        "score": 0.5398273468017578
       }
     ],
     "count": 10,
-    "elapsed": 0.542
-  },
-  "travel_search": {
-    "direction": "text",
-    "results": [
-      {
-        "id": "travel-01",
-        "row": 11,
-        "title": "阿勒泰｜奔赴一场冬日的冰雪之约",
-        "text": "A snowy ski resort at night, with illuminated ski slopes, chairlifts and falling snow in Altay, Xinjiang.",
-        "group": "travel",
-        "image": "/api/images/travel-01",
-        "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理",
-        "score": 0.7664355039596558
-      },
-      {
-        "id": "travel-03",
-        "row": 13,
-        "title": "哈尔滨｜邂逅一座充满异域风情的冰城",
-        "text": "People gathered around a tall illuminated monument in a public square at night in Harbin.",
-        "group": "travel",
-        "image": "/api/images/travel-03",
-        "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理",
-        "score": 0.5590211153030396
-      },
-      {
-        "id": "travel-02",
-        "row": 12,
-        "title": "三亚｜奔赴一场阳光与大海的约定",
-        "text": "A rocky cliff overlooking the blue sea and ocean waves in Sanya, Hainan.",
-        "group": "travel",
-        "image": "/api/images/travel-02",
-        "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理",
-        "score": 0.5100972652435303
-      }
-    ],
-    "scores": [
-      {
-        "row": 11,
-        "id": "travel-01",
-        "score": 0.7664355039596558
-      },
-      {
-        "row": 12,
-        "id": "travel-02",
-        "score": 0.5100972652435303
-      },
-      {
-        "row": 13,
-        "id": "travel-03",
-        "score": 0.5590211153030396
-      },
-      {
-        "row": 14,
-        "id": "travel-04",
-        "score": 0.4750482439994812
-      }
-    ],
-    "count": 4,
-    "elapsed": 0.439
+    "elapsed": 0.67
   },
   "image_to_text": {
     "direction": "image",
@@ -168,7 +125,7 @@
         "group": "course",
         "image": "/api/images/course-02",
         "source": "https://www.nytimes.com/2019/07/02/dining/ice-cream-shops.html",
-        "score": 0.5862586498260498
+        "score": 0.5862587690353394
       },
       {
         "id": "course-10",
@@ -178,7 +135,7 @@
         "group": "course",
         "image": "/api/images/course-10",
         "source": "https://www.nytimes.com/2019/10/23/arts/design/museum-conservators-public.html",
-        "score": 0.5822703242301941
+        "score": 0.5822705030441284
       }
     ],
     "scores": [
@@ -190,12 +147,12 @@
       {
         "row": 2,
         "id": "course-02",
-        "score": 0.5862586498260498
+        "score": 0.5862587690353394
       },
       {
         "row": 3,
         "id": "course-03",
-        "score": 0.5397470593452454
+        "score": 0.5397469997406006
       },
       {
         "row": 4,
@@ -210,12 +167,12 @@
       {
         "row": 6,
         "id": "course-06",
-        "score": 0.4949246048927307
+        "score": 0.49492454528808594
       },
       {
         "row": 7,
         "id": "course-07",
-        "score": 0.5157721638679504
+        "score": 0.5157722234725952
       },
       {
         "row": 8,
@@ -225,18 +182,17 @@
       {
         "row": 9,
         "id": "course-09",
-        "score": 0.5478308200836182
+        "score": 0.5478309392929077
       },
       {
         "row": 10,
         "id": "course-10",
-        "score": 0.5822703242301941
+        "score": 0.5822705030441284
       }
     ],
     "count": 10,
-    "elapsed": 0.486
+    "elapsed": 0.562
   },
-  "added_record": "custom-298c2cd999904eda9fa59b17eb1f30c3",
   "browser_checks": {
     "invalid_upload": true,
     "blank_query": true,
@@ -246,6 +202,11 @@
     "missing_image": true,
     "gallery_add_and_retrieve": true,
     "mobile_layout": true,
-    "javascript_errors": []
+    "javascript_errors": [],
+    "return_to_page": true,
+    "top_10": true,
+    "isolated_add_page_3": [
+      11
+    ]
   }
 }

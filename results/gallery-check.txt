@@ -1,5 +1,5 @@
 course / text: row 8, cosine 0.713279
 course / image: row 8, cosine 0.811976
-travel / text: row 11, cosine 0.766435
+all / text: row 8, cosine 0.713279
 PASS: add, reload without encoding, retrieve
 PASS: rollback preserves records, image files and active version

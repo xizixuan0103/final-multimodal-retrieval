@@ -78,37 +78,5 @@
     "group": "course",
     "image": "course-10.jpg",
     "source": "https://www.nytimes.com/2019/10/23/arts/design/museum-conservators-public.html"
-  },
-  {
-    "id": "travel-01",
-    "title": "阿勒泰｜奔赴一场冬日的冰雪之约",
-    "text": "A snowy ski resort at night, with illuminated ski slopes, chairlifts and falling snow in Altay, Xinjiang.",
-    "group": "travel",
-    "image": "travel-01.jpg",
-    "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理"
-  },
-  {
-    "id": "travel-02",
-    "title": "三亚｜奔赴一场阳光与大海的约定",
-    "text": "A rocky cliff overlooking the blue sea and ocean waves in Sanya, Hainan.",
-    "group": "travel",
-    "image": "travel-02.jpg",
-    "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理"
-  },
-  {
-    "id": "travel-03",
-    "title": "哈尔滨｜邂逅一座充满异域风情的冰城",
-    "text": "People gathered around a tall illuminated monument in a public square at night in Harbin.",
-    "group": "travel",
-    "image": "travel-03.jpg",
-    "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理"
-  },
-  {
-    "id": "travel-04",
-    "title": "桂林｜走进山水之间，感受自然之美",
-    "text": "Bamboo rafts on a calm river surrounded by green karst mountains in Guilin, Guangxi.",
-    "group": "travel",
-    "image": "travel-04.jpg",
-    "source": "Xi Zixuan / P3 旅行日记；英文描述按照片内容整理"
   }
 ]

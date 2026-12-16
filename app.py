@@ -58,6 +58,12 @@ def home():
     return FileResponse(ROOT / "static" / "index.html")
 
 
+@app.get("/cover.jpg")
+def cover():
+    """首页直接使用课程图，模型加载期间也可以显示。"""
+    return FileResponse(ROOT / "gallery" / "images" / "course-05.jpg")
+
+
 @app.get("/api/status")
 def status():
     return {"ready": service.ready, "error": bool(service.error),
@@ -82,7 +88,7 @@ def image(record_id: str):
 def validate_options(top_k, group):
     if not 1 <= top_k <= 20:
         raise HTTPException(422, "返回数量应为 1 至 20。")
-    if group not in ("all", "course", "travel", "custom"):
+    if group not in ("all", "course", "custom"):
         raise HTTPException(422, "请选择有效图库。")
 
 
