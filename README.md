@@ -2,7 +2,7 @@
 
 深圳大学 Python 程序设计，Project 4 / Final Project。席梓轩，人工智能专业，指导教师樊超。
 
-[实验报告 PDF](report/Final-Report.pdf) · [演示说明](面试演示.md) · [提交版本 v2.1.1](https://github.com/xizixuan0103/final-multimodal-retrieval/tree/v2.1.1)
+[实验报告 PDF](report/Final-Report.pdf) · [演示说明](面试演示.md) · [提交版本 v2.1.2](https://github.com/xizixuan0103/final-multimodal-retrieval/tree/v2.1.2)
 
 同一套 NumPy OpenCLIP 模型同时支持命令行和 FastAPI 网页。输入英文找图片，上传图片查找图库已有的英文描述。网页返回前 K 个结果，并用 Matplotlib 显示每条候选记录的余弦分数。
 
@@ -30,6 +30,7 @@ macOS 和 Linux 使用 python3 创建环境，随后将解释器路径换成 `.v
 - `verify_gallery.py` 使用临时图库测试双向检索、全库检索、向量归一化、新增照片、重启读取和写入失败回退，结束后清理临时文件。对照 [模型日志](results/check.txt)、[误差与维度](results/metrics.json)、[浏览器记录](results/browser-checks.json) 和 [图库自测](results/gallery-check.txt)。
 - 命令行在激活环境后执行 `python test.py --text "a panda"` 或 `python test.py --image gallery/images/course-08.jpg`。两者首位都是 08，分数约为 0.713279 和 0.811886。网页对上传图片重存 JPEG 后得到 0.811976。
 - 在第 1 页输入 `a panda`，第 2 页的第 08 行仍排第一。选择 Top 10 可看到全部 10 条候选的排名。
+- [报告对照实验](results/pairing-check.json) 固定第 08 行，交叉比较原图、网页重存图与短语、完整描述。再用 10 对图文分别计算原始配对、仅交换 05 与 08 的图注、图文同时交换时的双向损失。
 
 ## 模型实现与原始练习
 

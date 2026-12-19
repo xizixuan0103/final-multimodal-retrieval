@@ -9,38 +9,101 @@ h3{font-size:12.5pt;margin:4mm 0 1.5mm;color:#185571}p{margin:2mm 0}a{color:#0f5
 figure{margin:3mm 0}figcaption{font-size:9pt;color:#395975;text-align:center;margin:1.8mm 0}table{width:100%;border-collapse:collapse;font-size:10.5pt}td,th{padding:1.6mm;border-bottom:1px solid #c2d4de;text-align:left}th{background:#e7f1f7}tr td:first-child{white-space:nowrap}.small{font-size:9.7pt}pre{font:10pt/1.55 Consolas;background:#eef3f6;padding:3mm;margin:2mm 0}
 .pair{display:flex;gap:4mm}.pair figure{width:82mm}.pair img{width:100%;display:block;border:1px solid #c8d5db}.land{display:flex;align-items:center;gap:5mm;margin-top:3mm}.land img{width:74mm}.land div{flex:1}.land h3{margin:0}
 .review{font:10.5pt/1.7 SimSun,serif}.review b{font-family:inherit}.review p{margin:2mm 0}
+
+main{font-size:11pt;line-height:1.62}
+main h2{font-size:18pt;letter-spacing:.02em}
+main h3{font-size:12pt;margin:4mm 0 1.4mm}
+main p{text-align:justify;margin:2mm 0}
+main table{font-size:10.4pt;line-height:1.5}
+main td,main th{padding:1.8mm 2mm}
+main th{font-family:"Microsoft YaHei";font-size:10pt}
+main .small{font-size:9.6pt;color:#395975;line-height:1.52}
+main pre{font:10pt/1.45 Consolas;padding:2.5mm 3mm;border-left:2px solid #427797}
+main code{font:10pt Consolas;color:#194866}
+main .compact td,main .compact th{padding:1.45mm 2mm}
+main .values td:not(:first-child){font-family:Consolas;font-size:10.5pt}
+main .pair figure{margin:1mm 0 0}
+main .pair figcaption{margin:1.5mm 0 0}
+main .land img{width:83mm;border:1px solid #c8d5db}
+main .land p{font-size:10.5pt;margin:1mm 0}
+main .land{margin-top:3mm}
+main figure .flow{margin-top:3mm}
+main .own{color:#a41e2c}
+main .small a{color:#254a64}
 </style><body><section class="cover"><h1>深 圳 大 学 实 验 报 告</h1><h3>Python 程序设计　Project 4 / Final Project</h3>
-<div><b>项目名称</b><span>山野之间：多模态图文检索系统</span></div><div><b>学　　院</b><span>人工智能学院</span></div><div><b>专　　业</b><span>人工智能</span></div><div><b>指导教师</b><span>樊超</span></div><div><b>报 告 人</b><span>席梓轩</span></div><div><b>学　　号</b><span>2025681060</span></div><div><b>实验日期</b><span>2026 年 12 月 16 日</span></div><p><b>项目代码与复现说明</b><br><a href="https://github.com/xizixuan0103/final-multimodal-retrieval">https://github.com/xizixuan0103/final-multimodal-retrieval</a></p><p>教务处制</p></section><section><main><h2>1　图文检索的实现与个人分工</h2>
-<p>我用英文搜索课程图片，也能上传图片找回已有图注。两种查询共用同一个图库，网页显示最相关的前 K 条记录，并用柱状图展示每条候选的余弦相似度。</p>
+<div><b>项目名称</b><span>山野之间：多模态图文检索系统</span></div><div><b>学　　院</b><span>人工智能学院</span></div><div><b>专　　业</b><span>人工智能</span></div><div><b>指导教师</b><span>樊超</span></div><div><b>报 告 人</b><span>席梓轩</span></div><div><b>学　　号</b><span>2025681060</span></div><div><b>实验日期</b><span>2026 年 12 月 16 日</span></div><p><b>项目代码与复现说明</b><br><a href="https://github.com/xizixuan0103/final-multimodal-retrieval">https://github.com/xizixuan0103/final-multimodal-retrieval</a></p><p>教务处制</p></section>
+<section><main><h2>1　实验目标与系统设计</h2>
+<p>给定一组图片和英文图注，能否用一句简短的英文找到对应图片，再用图片找回原来的描述？我用课程提供的 10 对图文构建了一个本地检索网站。用户输入 <code>a panda</code> 时，系统按相似度排列图片。上传熊猫照片时，系统从已有图注中选出最匹配的文字。</p>
+<h3>1.1　数据范围与检索流程</h3>
+<p>课程文件 data.csv 含 20,000 条元数据。本次实验使用 demo_data 中有本地图片的 10 条样例，保留原始标题、英文描述和来源。程序按固定顺序为图文对编号，方便从检索结果追溯到原图。模型使用课程提供的 OpenCLIP 权重，在 CPU 上完成推理。</p>
 <figure><div class="flow"><div>浏览器<br><small>英文或图片</small></div><strong>→</strong><div class="own">FastAPI<br><small>接收并校验</small></div><strong>→</strong><div class="own">图文编码器<br><small>512 维向量</small></div><strong>→</strong><div class="own">图库匹配<br><small>点积与排序</small></div></div>
 <div style="text-align:right;padding-right:16mm;height:2.5mm;font-size:14pt;line-height:1.2">↓</div><div class="flow"><div class="own">检索页面<br><small>结果与图表</small></div><strong>←</strong><div class="own">Matplotlib<br><small>按行绘制分数</small></div><strong>←</strong><div>返回分数<br><small>保留图库行号</small></div><strong>←</strong><div class="own">读取记录<br><small>原图或原文</small></div></div>
 <figcaption>图 1　检索流程。红字表示本人实现或整合的环节，图库匹配后同时返回图文与分数。</figcaption></figure>
-<h3>课程代码和本次实现</h3>
-<table><tr><th>模块</th><th>课程基础</th><th class="own">本人完成的工作</th></tr>
-<tr><td>图像编码</td><td>P1 模型结构</td><td class="own">复用已完成的图像分块、注意力、残差和归一化。</td></tr>
-<tr><td>文本与匹配</td><td>P4 权重和预处理</td><td class="own">实现文本编码、图文点积与双向对比损失。</td></tr>
-<tr><td>图表</td><td>P2 绘图方法</td><td class="own">按图库原始行号画分数，突出最高分并支持下载。</td></tr>
-<tr><td>网页与图库</td><td>P3 表单交互</td><td class="own">开发分页浏览、双向检索和上传，验证重启与回退。</td></tr></table>
-<h3>两种输入如何比较</h3>
-<p>预处理模块将一批图片处理为 [B, 3, 224, 224] 的输入，图像编码器分块后通过 Transformer 提取图像特征。文本编码器接收 [B, 77] 的词元序列，通过 12 层因果注意力，取每行第一个结束标记 EOT 对应的向量并投影。两路输出经归一化后均为 [B, 512]。</p>
-<p>归一化使点积等于余弦相似度。将 N 张图片与 M 段文字的向量相乘，得到 N 行 M 列的分数矩阵。第 i 行第 j 列就是图片 i 与文字 j 的相似度。</p>
-<pre>scores = images @ texts.T       # [N, 512] @ [512, M] = [N, M]</pre>
-<h3>每页浏览 5 条，检索比较全部 10 条</h3>
-<p class="own">我在首页按原始行号展示教师提供的 10 条图文。第 1 页显示 01–05，第 2 页显示 06–10。前端仅对浏览列表分页。第 08 行熊猫在第 2 页排第 3，从第 1 页搜索 a panda 也能找到它。检索后点击“返回图库”可回到原页。</p>
-<p class="small">课程提供预训练权重、预处理和参考样例。图文来源见 gallery/seed.json。代码与报告使用 AI 辅助。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　1 / 2</span></footer></section><section><main><h2>2　双向检索结果与复现方法</h2>
-<p>输入 a panda 时，模型比较 10 张图片。上传熊猫图时，模型比较 10 段英文描述。两次查询都把第 08 行排在首位。卡片按得分排序，柱状图保留原始行号，深色柱标出最高分。</p>
-<div class="pair"><figure><img src="../screenshots/text-search-workspace.png"><figcaption>图 2　英文搜图，熊猫照片得分 0.713279</figcaption></figure><figure><img src="../screenshots/image-search-workspace.png"><figcaption>图 3　图片搜文，成都熊猫图注得分 0.811976</figcaption></figure></div>
-<p>两次查询的文字不同。前者只有两个单词，后者使用原始图注和标题。网页还会把上传图片重存为 JPEG，图搜文分数与命令行读取原图的 0.811886 略有差异。分数用于相对排序。</p>
-<h3>模型与网页验证</h3>
-<p class="own">我对缩放后的分数矩阵及其转置分别计算交叉熵，再取平均。求指数前先减去行最大值。</p>
-<table><tr><th>检查项目</th><th>实测结果</th></tr>
-<tr><td>与教师参考的最大绝对误差</td><td>图像 3.58 × 10⁻⁷，文本 2.63 × 10⁻⁷</td></tr>
-<tr><td>10 对样本的对称对比损失</td><td>1.2922 × 10⁻⁵</td></tr>
-<tr><td>教师精选案例</td><td>文搜图和图搜文各通过 5 例，结论仅限这 10 例。</td></tr>
-<tr><td>浏览器测试</td><td>翻页、返回原页、手机布局、异常输入检查均通过。</td></tr></table>
-<h3>图库保存与复现</h3>
-<p>JSON 记录与两组 10 × 512 的特征按行对应。<span class="own">我在临时图库新增图文，只编码新记录，等 JSON 和 NPZ 写完才切换版本。</span>实测重启后可复用缓存，模拟写入失败时旧版仍可用。</p>
-<p class="small">将课程 P4 完整权重 openclip.npz 放在 clip.py 同级，双击 start.cmd 后访问 http://127.0.0.1:8766/。在虚拟环境运行 python test.py --check 和 python verify_gallery.py 可复核结果。详见 README 与 results/。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　2 / 2</span></footer></section><section class="review" style="color:black;padding:30mm 20mm"><div style="height:227mm;border:1.2px solid;padding:13mm 7mm">
+<h3>1.2　课程基础与本人工作</h3>
+<table><tr><th>模块</th><th>复用的课程基础</th><th class="own">本人实现与整合</th></tr>
+<tr><td>图像特征</td><td>P1 图像编码框架</td><td class="own">完成分块、多头注意力、残差连接与整图特征提取。</td></tr>
+<tr><td>结果呈现</td><td>P2 数据可视化</td><td class="own">用 Matplotlib 按原行号绘制分数，突出最高分。</td></tr>
+<tr><td>网页交互</td><td>P3 表单与上传经验</td><td class="own">用 FastAPI 接收查询，支持分页、上传与图库保存。</td></tr>
+<tr><td>跨模态匹配</td><td>P4 权重与预处理</td><td class="own">完成文本编码、图文相似度与双向对比损失计算。</td></tr></table>
+<h3>1.3　一次查询如何执行</h3>
+<p>启动时，<code>RetrievalService.initialize</code> 按行读取图库，加载或计算两组特征。图片矩阵和文本矩阵的形状均为 [10, 512]。第 8 行的两个向量分别代表同一条记录中的熊猫照片和成都图注。程序核对矩阵行数，并检查是否存在无效数值。</p>
+<p>用户提交查询后，FastAPI 检查输入和返回数量，<code>search</code> 只编码本次输入。系统从缓存中取出另一种模态的候选向量，计算全部分数。网页默认展示前 3 条，同时保留全部 10 个分数，便于判断第一名领先多少。</p>
+<p class="small">图文来源见 gallery/seed.json。教师提供预处理程序、预训练权重和参考结果。实验使用已有权重，未重新训练模型。代码开发与报告整理使用了 AI 辅助。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　1 / 4</span></footer></section>
+<section><main><h2>2　图文编码与相似度计算</h2>
+<h3>2.1　图像分块与整图特征</h3>
+<p>预处理先把短边缩放到 224 像素，再居中裁剪、按 RGB 通道标准化。以一张图片为例，输入形状是 [1, 3, 224, 224]。<code>patchify</code> 将高、宽各分成 7 格，得到 49 个 32 × 32 的图块。每块展平后含 3 × 32 × 32 = 3,072 个数。</p>
+<p class="own">我先用 reshape 拆出网格，再用 transpose 把图块行、列移到通道轴之前。这样每一行才对应一个完整的局部区域。若直接展平再分组，数组形状可以相同，像素却会来自不同图块。</p>
+<table class="compact"><tr><th>图像编码步骤</th><th>单张图的输出形状</th><th>作用</th></tr>
+<tr><td>patchify</td><td>[1, 49, 3072]</td><td>按从左到右、从上到下的顺序排列图块。</td></tr>
+<tr><td>embed</td><td>[1, 50, 768]</td><td>线性投影，加入整图标记 CLS 和位置编码。</td></tr>
+<tr><td>encode_tokens</td><td>[1, 50, 768]</td><td>通过 12 层注意力与前馈网络交换图块信息。</td></tr>
+<tr><td>提取 CLS 并投影</td><td>[1, 512]</td><td>取首行，执行层归一化、投影与单位化。</td></tr></table>
+<h3>2.2　文本如何与图片对齐</h3>
+<p>文本预处理使用 BPE 分词，将词元编号整理成长度 77 的序列。文本编码器叠加词向量和位置编码，再经过 12 层 Transformer。因果掩码让每个位置只能利用自身及之前的内容，因此结束标记 EOT 可以汇总前文信息。</p>
+<p>我在每行定位第一个编号为 49407 的 EOT，取出该位置的特征，再投影并归一化。短句的末尾通常有填充位，直接取最后一列会选错位置。图文编码器使用配套的预训练权重，输出的两个 512 维向量可以在同一特征空间中比较。</p>
+<h3>2.3　双向检索与对比损失</h3>
+<p>设图片矩阵为 I，文本矩阵为 T。每行向量的二范数均为 1，因此点积等于余弦相似度。<code>CLIP.similarity</code> 计算 I @ T.T，结果的形状是 [N, M]，其中 N 是图片数量，M 是文本数量。第 i 行、第 j 列表示图片 i 和文本 j 的匹配分数。</p>
+<pre>scores = self.model.similarity(self.images[indices], query_feature)[:, 0]
+scores = self.model.similarity(query_feature, self.texts[indices])[0]</pre>
+<p class="small">两行分别来自 retrieval.py 的文搜图与图搜文分支。前者取 [10, 1] 的唯一一列，后者取 [1, 10] 的唯一一行。两种情况都得到长度为 10 的分数数组。</p>
+<p>验证模型时，10 对图文形成 10 × 10 的分数矩阵，对角线代表正确配对。<span class="own">我用模型的温度参数缩放分数，对矩阵及其转置分别计算逐行交叉熵，最后取平均。</span>求指数前减去每行最大值，可以避免溢出，同时保持该行的相对概率不变。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　2 / 4</span></footer></section>
+<section><main><h2>3　双向检索结果与对照实验</h2>
+<h3>3.1　同一条记录的两次检索</h3>
+<p>我在首页第 1 页输入 <code>a panda</code>，随后切换到图片找描述，上传第 08 行的熊猫照片。两次检索都选用全部 10 条记录，返回数量均为 3。下图为网页实际运行结果。</p>
+<div class="pair"><figure><img src="../screenshots/text-search-workspace.png" alt="文搜图的前三名和十条候选分数"><figcaption>图 2　文搜图，前三名为 08、05、07</figcaption></figure>
+<figure><img src="../screenshots/image-search-workspace.png" alt="图搜文的前三名和十条候选分数"><figcaption>图 3　图搜文，前三名为 08、02、10</figcaption></figure></div>
+<table class="compact values"><tr><th>检索方向</th><th>第一名</th><th>第二名</th><th>第三名</th><th>前两名分差</th></tr>
+<tr><td>英文找图</td><td>0.713279</td><td>0.552321</td><td>0.541862</td><td>0.160958</td></tr>
+<tr><td>图片找描述</td><td>0.811976</td><td>0.586259</td><td>0.582271</td><td>0.225717</td></tr></table>
+<p>两次检索的深色柱都在第 08 行。文搜图的第二名是鸟群照片，图搜文的第二名则是冰淇淋的图注。两组候选特征不同，后续排名也发生了变化。分差反映本次查询中前两项的相对距离，不能由此推断模型在其他数据上的准确率。</p>
+<h3>3.2　为什么两次第一名的得分不同</h3>
+<p>如果两端输入完全相同，交换点积顺序不会改变分数。网页测试同时改变了文字和图像处理方式。<span class="own">我固定模型与第 08 行记录，分别使用原图、网页按质量 94 重存的 JPEG，与短语和完整图注交叉配对，逐项比较。</span></p>
+<table class="compact values"><tr><th>图片输入</th><th>短语 a panda</th><th>课程完整图注及标题</th></tr>
+<tr><td>课程原图</td><td>0.713279</td><td>0.811886</td></tr>
+<tr><td>网页重存的图片</td><td>0.713945</td><td>0.811976</td></tr></table>
+<p>固定原图，换成包含成都大熊猫繁育研究基地等信息的完整描述，分数提高约 0.09861。固定完整描述，重存图片只使分数提高约 0.00009。本例的差异主要来自文字输入。这次对照同时改变了文字长度和内容，无法单独证明长句更好。</p>
+<p class="small">数据见 results/ 下的 browser-checks.json 和 pairing-check.json。分差由未舍入的分数计算。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　3 / 4</span></footer></section>
+<section><main><h2>4　网页实现、验证与总结</h2>
+<h3>4.1　如何让翻页、排序和图表指向同一条记录</h3>
+<div class="land"><img src="../screenshots/gallery-page2-workspace.png" alt="图库第二页显示第06至10行"><div>
+<p>首页每页显示 5 条。<code>previewGallery</code> 先筛选分组，从（页码 − 1）× 5 的位置开始取最多 5 条。翻页只改变浏览列表，后端仍对整个选中分组评分。</p>
+<p class="own">熊猫在第 2 页排第 3，搜索后排第 1，但图库行号始终是 08。我把排序索引映射回原始索引，加 1 后用作图表行号。</p></div></div>
+<figcaption>图 4　第 2 页显示第 06–10 行。检索后点击“返回图库”可以回到原页。</figcaption>
+<h3>4.2　图文错位会造成什么影响</h3>
+<p>我先核对教师的 FP32 参考特征，再固定两组向量，仅改变行序，观察双向损失。</p>
+<table class="compact"><tr><th>检查条件</th><th>实测结果</th><th>解释</th></tr>
+<tr><td>与参考特征比较</td><td>图像 3.58×10⁻⁷，文本 2.63×10⁻⁷</td><td>最大绝对误差均小于 10⁻⁶。</td></tr>
+<tr><td>保持原始配对</td><td>损失 0.00001292</td><td>正确图文位于分数矩阵对角线。</td></tr>
+<tr><td>仅交换 05、08 行图注</td><td>损失 4.346762</td><td>鸟群和熊猫的图注错位。</td></tr>
+<tr><td>图像与图注同时交换</td><td>损失 0.00001292</td><td>行号变化，配对关系恢复。</td></tr>
+<tr><td>教师精选检索案例</td><td>文搜图 5/5，图搜文 5/5</td><td>每例在 10 条候选中检索。</td></tr></table>
+<h3>4.3　图库保存与异常处理</h3>
+<p>上述对照说明，矩阵维度正确仍可能出现图文错位。<span class="own">我让 JSON 记录和 NPZ 中的两组特征共用同一行序。新增时只编码新的一对图文，等两个文件写完后，再原子替换 current.json 指针。</span>重启时，模型、种子记录和图片摘要一致才复用缓存。</p>
+<p>在临时图库添加第 11 条记录后，第 3 页只显示这一条，重启仍能检索。模拟指针写入失败后，旧记录依然可用，未发布的图片已清理。浏览器测试还覆盖手机翻页、返回原页、损坏图片和空查询。正式图库保留 10 条课程记录。</p>
+<h3>4.4　实验结论与复现</h3>
+<p>10 个案例全部通过，但无法代表全量数据。后续可加入外观相近的动物照片，用同义短语重复检索，比较正确图片进入前 1 名和前 3 名的比例。</p>
+<p class="small">将课程权重 openclip.npz 放到 clip.py 同级，双击 start.cmd。验证命令为 python test.py --check 和 python verify_gallery.py，日志见 results/。</p></main><footer><span>Python 程序设计　　席梓轩　2025681060</span><span>正文　4 / 4</span></footer></section>
+<section class="review" style="color:black;padding:30mm 20mm"><div style="height:227mm;border:1.2px solid;padding:13mm 7mm">
 <b>指导教师批阅意见：</b><p style="margin-top:73mm"><b>成绩评定：</b></p><div style="text-align:right;margin:36mm 12mm 25mm">指导教师签字：　　　　　　　　　<br><br>年　　　月　　　日</div><b>备注：</b></div>
 <div style="font-size:10pt;margin:3mm 0">注：1、报告内的项目或内容设置，可根据实际情况加以调整和补充。<br>　　2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。</div></section>
 </body></html>

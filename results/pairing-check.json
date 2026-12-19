@@ -1,0 +1,27 @@
+{
+  "record": "course-08",
+  "image_rows": [
+    "original",
+    "normalized_image (JPEG quality 94)"
+  ],
+  "text_columns": [
+    "a panda",
+    "A panda relaxing at the Chengdu Research Base of Giant Panda Breeding. In Chengdu, Finding Peace in Parks and Heat in Cuisine"
+  ],
+  "cosine": [
+    [
+      0.7132794857025146,
+      0.8118859529495239
+    ],
+    [
+      0.7139453887939453,
+      0.8119755387306213
+    ]
+  ],
+  "loss_10_pairs": {
+    "original": 1.2921942248535493e-05,
+    "swap_text_rows_05_08": 4.346762036932482,
+    "swap_both_modalities_05_08": 1.2921942248535493e-05
+  },
+  "numpy": "2.5.5"
+}
